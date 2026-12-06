@@ -1,0 +1,61 @@
+
+#include <iostream>
+#include <stack>
+
+using namespace std;
+
+class MinStack {
+private:
+    stack<int> elements;
+    stack<int> minimums;
+
+public:
+    // Ініціалізація стека
+    MinStack() {
+    }
+
+    // Додавання елемента
+    void push(int val) {
+        elements.push(val);
+
+        if (minimums.empty() || val <= minimums.top()) {
+            minimums.push(val);
+        }
+    }
+
+    // Видалення верхнього елемента
+    void pop() {
+        if (elements.top() == minimums.top()) {
+            minimums.pop();
+        }
+
+        elements.pop();
+    }
+
+    // Отримання верхнього елемента
+    int top() {
+        return elements.top();
+    }
+
+    // Отримання мінімального елемента
+    int getMin() {
+        return minimums.top();
+    }
+};
+
+int main() {
+    MinStack minStack;
+
+    minStack.push(-2);
+    minStack.push(0);
+    minStack.push(-3);
+
+    cout << "getMin(): " << minStack.getMin() << endl;
+
+    minStack.pop();
+
+    cout << "top(): " << minStack.top() << endl;
+    cout << "getMin(): " << minStack.getMin() << endl;
+
+    return 0;
+}
